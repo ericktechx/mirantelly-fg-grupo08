@@ -1,3 +1,7 @@
+-- Criar o Database
+CREATE DATABASE IF NOT EXISTS mirantelly;
+USE mirantelly;
+
 -- TABELA: USUARIOS
 CREATE TABLE usuarios (
     id INT AUTO_INCREMENT PRIMARY KEY,
