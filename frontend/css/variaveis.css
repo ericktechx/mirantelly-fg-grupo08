@@ -1,0 +1,24 @@
+:root {
+    /* Cores Principais */
+    --azul-marinho: #002B50;
+    --turquesa: #009B98;
+    --dourado: #F5A500;
+
+    /* Cores Secundárias */
+    --azul-petroleo: #004F73;
+    --dourado-escuro: #D88900;
+    --branco: #FFFFFF;
+    --cinza-claro: #F3F6F8;
+
+    /* Fontes Principais */
+    @font-face {
+        font-family: 'Inter';
+        src: url('../assets/fonts/Inter/static/Inter_28pt-Regular.ttf');
+    }
+
+    /* Fontes Secundárias */
+
+    /* Tamanho das Fontes */
+
+
+}
