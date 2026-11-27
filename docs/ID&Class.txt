@@ -1,0 +1,63 @@
+Pages - Classes
+
+--Inicio
+.cabecalho
+.container
+.cabecalho_logo
+.inicio
+.inicio_apresentacao
+.inicio_cursos
+.lista-cursos
+.card
+    .card--profissional
+    .card--administrativa
+    .card--desenvolvimento
+    .card--consultoria
+.rodape
+
+--Admin
+.cabecalho
+.container
+.cabecalho_logo
+.admin
+.formulario
+.campo
+.opcoes
+.admin__extras
+.acoes
+
+--Login
+.login
+.cabecalho
+.container
+.cabecalho_logo
+.login_container
+.formulario
+.campo
+
+
+Pages - ID
+
+--Admin
+#admin-form
+#admin-etapa-formulario
+#admin-nome
+#admin-cat-perg
+#admin-cat-sim
+#admin-cat-nao
+#admin-sel-box
+#admin-cat-sel
+#admin-nova-box
+#admin-cat-nova
+#admin-descricao
+#admin-carga
+#admin-modalidade
+#admin-valor
+#admin-status
+#admin-limpar
+
+--Login
+#login-form
+#login-user
+#login-passoword
+#login_mensagem

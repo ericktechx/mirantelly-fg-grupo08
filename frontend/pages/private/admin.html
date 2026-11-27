@@ -32,19 +32,94 @@
         </div>
     </header>
 
-    <main class="admin">
-        <section class="admin_cadastro">
-            <div class="container">
-                <h1>Cadastrar Curso ou Serviço</h1>
+    <main class="Admin">
+        <div class="container">
+            <h1>Cadastro de Cursos e Serviços</h1>
 
-                <p>Preencha os camapos abaixo para adicionar um novo curso ou serviço</p>
+            <p>Preencha os camapos abaixo para adicionar um novo curso ou serviço</p>
 
-                <form id="cadastro-form" class="formulario" method="post">
-                    <!-- Primeira seção / Aqui onde irá aparecer para escolher se vai escolher um categoria -->
-                </form>
+            <form action="" id="admin-form" class="formulario" method="post">
+                <fieldset id="admin-etapa">
+                    <legend>Informações do Curso ou Serviço</legend>
+                    
+                    <div class="campo">
+                        <label for="admin-nome">Nome do Curso ou Serviço</label>
+                        <input type="text" id="admin-nome" name="nome" placeholder="Ex.: Informática Básica" required>
+                    </div>
+                    
+                    <!-- Escolher uma categoria existente ou adicionar o curso com uma categoria nova -->
+                     <div class="campo">
+                        <span id="admin-cat-perg">Usar uma categoria já cadastrada?</span>
 
-            </div>
-        </section>
+                        <div class="opcoes" role="radiogroup" aria-labelledby="admin-cat-perg">  <!-- Recursos de acessibilidade para entenderam o recursos que estão sendo colocados -->
+                            <label for="admin-cat-sim">
+                                <input type="radio" id="admin-cat-sim" name="usar-cat" value="sim" checked>
+                                Sim
+                            </label>
+
+                            <label for="admin-cat-nao">
+                                <input type="radio" id="admin-cat-nao" name="usar-cat" value="nao">
+                                Não
+                            </label>
+                        </div>
+                     </div>
+
+                     <!-- Se selecionar Sim, essa será lista suspensa que irá aparecer através do Banco de Dados -->
+                      <div class="campo" id="admin-sel-box">
+                        <label for="admin-cat-sel">Categoria</label>
+                        <select name="categoria" id="admin-cat-sel" required>
+                            <option value="">Selecione uma categoria</option>
+                        </select>
+                      </div>
+
+                    <!-- Se selecionar Não, essa será apenas a caixa de texto para adicionar uma nova categoria para Banco de Dados -->
+                     <div class="campo" id="admin-nova-box" hidden>
+                        <label for="admin-cat-nova">Nova Categoria</label>
+                        <input type="text" id="admin-cat-nova" name="categoria" placeholder="Ex:. Idiomas" maxlength="60" disabled>
+                     </div>
+
+                     <div class="campo">
+                        <label for="admin-descricao">Descrição</label>
+                        <textarea name="descricao" id="admin-descricao" placeholder="Descreva o curso ou serviço..." required></textarea>
+                     </div>
+
+                     <div class="admin__extras">
+                        <div class="campo">
+                            <label for="admin-carga">Carga Horária</label>
+                            <input type="number" id="admin-carga" name="carga" min="1" placeholder="Ex.: 40">
+                        </div>
+
+                        <div class="campo">
+                            <label for="admin-modalidade">Modalidade</label>
+                            <select name="modalidade" id="admin-modalidade" required>
+                                <option value="">Selecione a modalidade</option>
+                                <option value="presencial">Presencial</option>
+                                <option value="online">Online</option>
+                                <option value="hibrido">Híbrido</option>
+                            </select>
+                        </div>
+                        
+                        <div class="campo">
+                            <label for="admin-valor">Valor (opcional)</label>
+                            <input type="number" id="admin-valor" name="valor" min="0" step="0.01" placeholder="Ex.: 250.00">
+                        </div>
+
+                        <div class="campo">
+                            <label for="admin-status">Status</label>
+                            <select name="status" id="admin-status">
+                                <option value="ativo">Ativo</option>
+                                <option value="inativo">Inativo</option>
+                            </select>
+                        </div>
+                     </div>
+
+                     <div class="acoes">
+                        <button type="submit">Salvar</button>
+                        <button type="reset" id="admin-limpar">Limpar</button>
+                     </div>
+                </fieldset>
+            </form>
+        </div>
     </main>
     
 </body>

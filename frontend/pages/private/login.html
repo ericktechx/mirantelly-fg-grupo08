@@ -9,6 +9,8 @@
 
     <link rel="stylesheet" href="../../css/pages_styles/login.css">
     <link rel="stylesheet" href="../../css/variaveis.css">
+    
+    <script src="../../js/login.js" defer></script>
 </head>
 
 <body>
@@ -24,25 +26,15 @@
 
             <p>Faça o login com credencial administradora para obter acesso!</p>
 
-            <form id="login-form" class="formulario" action="/login" method="post">
+            <form action="" id="login-form" class="formulario" method="post">
                 <div class="campo">
-                    <label for="login-user"></label>
-                    <input type="text"
-                            id="login-user"
-                            name="username"
-                            placeholder="Digite seu usuário"
-                            autocomplete="username"
-                            required>
+                    <label for="login-user">Usuário</label>
+                    <input type="text" id="login-user" name="username" placeholder="Digite seu usuário" autocomplete="username" required>
                 </div>
 
                 <div class="campo">
-                    <label for="login-password"></label>
-                    <input type="password"
-                            id="login-password"
-                            name="password"
-                            placeholder="Digite sua senha"
-                            autocomplete="current-password"
-                            required>
+                    <label for="login-password">Senha</label>
+                    <input type="password" id="login-password" name="password" placeholder="Digite sua senha" autocomplete="current-password" required>
                 </div>
 
                 <p id="login-mensagem" role="status"></p>
