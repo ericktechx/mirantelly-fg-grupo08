@@ -19,6 +19,11 @@ const frontend = path.resolve(__dirname, '..', 'frontend');
 app.use(express.urlencoded({ extended: false }));
 app.use(express.json());
 
+// Arquivos estáticos do front-end, para quando rodar "server.js", arquivos/links/img funcionarem
+app.use('/css', express.static(path.join(frontend, 'css')));
+app.use('/js', express.static(path.join(frontend, 'js')));
+app.use('/assets', express.static(path.join(frontend, 'assets')));
+
 
 // Configuração de sessões.
 if (!process.env.SESSION_SECRET) {
@@ -53,7 +58,7 @@ app.get('/admin.html', exigirAutenticacao, (req, res) => {
 app.use(authRoutes);
 
 
-// Rota inicial.
+// Rota inicial. Logar para acessar painel admin
 app.get('/', (req, res) => {
     res.redirect('/login');
 });
