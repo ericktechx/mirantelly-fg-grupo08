@@ -1,0 +1,49 @@
+.login {
+    min-height: 100vh;
+}
+
+.login_container {
+    width: 90%;
+    max-width: 350px;
+    margin: 60px auto;
+}
+
+.login_container h1,
+.login_container p {
+    text-align: center;
+}
+
+.cabecalho {
+    padding: 20px;
+}
+
+.cabecalho .container {
+    text-align: center;
+}
+
+.cabecalho_logo {
+    width: 100px;
+    height: auto;
+}
+
+.formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.campo input {
+    padding: 10px;
+    border-radius: 10px;
+}
+
+.formulario button {
+    padding: 8px;
+    cursor: pointer;
+}
