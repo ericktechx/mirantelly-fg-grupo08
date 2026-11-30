@@ -1,0 +1,102 @@
+MIRANTELLY — DOCUMENTAÇÃO DO BACKEND
+====================================
+
+1. VISÃO GERAL
+--------------
+O backend do Mirantelly foi desenvolvido em Node.js com Express. Ele é responsável por iniciar o servidor HTTP, 
+disponibilizar os arquivos estáticos do frontend, receber as requisições de autenticação, controlar as sessões 
+dos administradores e acessar o banco de dados MariaDB.
+
+
+2. ORGANIZAÇÃO DOS ARQUIVOS
+---------------------------
+backend/                         # Arquivos e configurações principais do servidor
+├── app.js
+├── server.js
+├── config.js
+├── connect.js
+├── controllers/                  # Lógica que processa as requisições
+│   └── auth_controller.js
+├── database/                     # Arquivos SQL do banco de dados
+│   └── mirantelly.sql
+├── middlewares/                  # Verificações executadas antes das rotas
+│   └── auth_middleware.js
+├── models/                       # Consultas e operações no banco de dados
+│   └── usuario_model.js
+├── routes/                       # Definição das rotas da aplicação
+│   └── auth_routes.js
+└── scripts/                      # Scripts executados manualmente
+    └── criar-admin.js
+
+O arquivo mirantelly.sql contém a estrutura inicial do banco de dados.
+Ele não é importado automaticamente pelo servidor Node.js.
+
+
+3. ARQUIVOS PRINCIPAIS
+----------------------
+app.js
+- Cria e configura a aplicação Express.
+- Carrega as variáveis do arquivo .env localizado na raiz do projeto.
+- Configura o recebimento de formulários e JSON por meio de express.urlencoded() e express.json().
+- Publica os arquivos estáticos do frontend nos caminhos /css, /js e /assets.
+- Configura as sessões com express-session.
+- Exige a variável SESSION_SECRET para iniciar a configuração das sessões.
+- Disponibiliza a página de login em GET /login.
+- Protege GET /admin.html com o middleware de autenticação.
+- Registra as rotas de autenticação.
+- Redireciona a rota inicial / para /login.
+- Exporta a aplicação para ser utilizada pelo server.js.
+
+server.js
+- É o ponto de entrada para iniciar o servidor.
+- Carrega as variáveis de ambiente e importa a aplicação definida em app.js.
+- Utiliza a variável PORT para definir a porta HTTP; caso ela não esteja definida, utiliza 3000.
+- Exibe no terminal o endereço local do servidor após a inicialização.
+
+config.js
+- Centraliza as configurações de conexão com o banco de dados.
+- Lê as variáveis DB_HOST, DB_PORT, DB_USER, DB_PASSWORD e DB_NAME.
+- Converte DB_PORT para número.
+- Exporta o objeto de configuração utilizado por connect.js.
+
+connect.js
+- Importa o driver mariadb e as configurações de config.js.
+- Cria e exporta um pool de conexões com o MariaDB.
+- Define connectionLimit como 5, permitindo que o pool mantenha até cinco conexões simultâneas.
+- É utilizado pelo model de usuário e pelo script de criação do administrador.
+
+
+4. CRIAÇÃO DO ADMINISTRADOR
+---------------------------
+scripts/criar-admin.js
+- Script executado manualmente pelo terminal para cadastrar o primeiro administrador.
+- Solicita username e senha pelo terminal.
+- Não permite campos vazios e exige senha com pelo menos 12 caracteres.
+- Verifica se já existe um usuário com o mesmo username.
+- Gera o hash da senha com bcrypt.hash(), utilizando fator de custo 12.
+- Cadastra o administrador por meio de usuario_model.criar().
+- Ao finalizar, fecha a interface do terminal e encerra o pool de conexões com o banco.
+
+O script não deve ser executado a cada inicialização do servidor. Ele é utilizado quando for necessário cadastrar um administrador.
+
+
+5. SESSÕES E VARIÁVEIS DE AMBIENTE
+----------------------------------
+A configuração atual da sessão define httpOnly: true, sameSite: 'lax', resave: false, saveUninitialized: false e 
+duração máxima de duas horas para o cookie.
+
+O arquivo .env fica na raiz do projeto, fora da pasta backend. O arquivo env.example é uma referência de configuração. 
+Os valores reais e senhas devem permanecer somente no .env e não devem ser publicados no repositório.
+
+
+6. DEPENDÊNCIAS EXTERNAS
+------------------------
+O backend utiliza bibliotecas externas:
+    /docs/libs.txt
+
+
+7. OBSERVAÇÕES
+---------------
+- O backend depende do MariaDB estar em execução e acessível pelas configurações do .env.
+- O banco precisa ter sido criado/importado antes do cadastro do administrador.
+- A página administrativa é protegida pelo middleware; a página de login é pública.
