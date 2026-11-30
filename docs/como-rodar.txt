@@ -1,0 +1,119 @@
+MIRANTELLY — COMO EXECUTAR O PROJETO
+
+- Este documento descreve como preparar o banco de dados pelo XAMPP/phpMyAdmin e iniciar o backend Node.js do Mirantelly.
+
+
+1. PRÉ-REQUISITOS
+-----------------
+Antes de iniciar, tenha instalado:
+
+- Node.js e npm.
+- XAMPP com MariaDB/MySQL e phpMyAdmin.
+- As dependências Node.js declaradas pelo projeto. (/docs/libs.txt)
+
+
+2. CONFIGURAR O BANCO PELO XAMPP
+--------------------------------
+1. Abra o painel do XAMPP.
+2. Inicie os serviços Apache e MySQL. O Apache é necessário para acessar o phpMyAdmin pelo navegador; o serviço MySQL/MariaDB
+é necessário para o backend.
+3. Acesse: http://localhost/phpmyadmin
+4. No phpMyAdmin, abra a opção Importar.
+5. Selecione o arquivo mirantelly.sql do projeto e execute a importação ou se preferir cole o conteudo do arquivo sql.
+6. O próprio script cria o banco de dados mirantelly e suas tabelas. Não é necessário criar o banco manualmente antes da importação.
+O serviço do MariaDB precisa estar ativo sempre que o backend for utilizar o banco. Confira a porta configurada no XAMPP: neste ambiente, 
+o MariaDB foi configurado na porta 3306. Caso a instalação esteja usando outra porta, utilize a porta real no arquivo .env.
+
+
+3. CONFERIR O ARQUIVO .ENV
+--------------------------
+O arquivo .env deve ficar na raiz do projeto, no mesmo nível das pastas backend, frontend e docs. O backend também possui um arquivo env.example 
+de demonstração, que serve como referência para os nomes das variáveis.
+
+O projeto já possui um .env. Abra esse arquivo e confira se as variáveis abaixo estão preenchidas com os dados do seu XAMPP:
+Ajustes importantes:
+- DB_PORT deve ser a porta real do MariaDB no XAMPP. Neste ambiente, a porta utilizada é 3306.
+- DB_USER e DB_PASSWORD devem corresponder às credenciais configuradas no MariaDB. Em instalações XAMPP que utilizam root sem senha, DB_USER pode 
+ser root e DB_PASSWORD pode ficar vazio. Caso tenha definido uma senha, informe-a.
+- DB_NAME deve ser mirantelly, nome criado pelo arquivo SQL.
+- SESSION_SECRET deve ser uma chave aleatória e forte. Tem o comando para criar dentro da env.example
+
+Se o .env ainda não existir, use o env.example como modelo e crie o .env na raiz do projeto. Não sobrescreva um .env já configurado.
+
+
+4. INSTALAR AS DEPENDÊNCIAS
+---------------------------
+Abra o terminal na pasta do projeto:
+Instale as dependências definidas pelo projeto:
+   npm install
+A lista de libs utilizadas no projeto está em /docs/libs.txt
+
+
+5. CRIAR O ADMINISTRADOR
+------------------------
+A tabela usuarios começa sem um administrador cadastrado. Antes do primeiro login, execute o script de criação:
+   node backend/scripts/criar-admin.js
+
+O terminal solicitará:
+- Usuário: nome que será utilizado no login.
+- Senha: deve possuir pelo menos 12 caracteres.
+
+O script verifica se o usuário já existe, gera o hash da senha com bcrypt e grava o administrador no banco. A senha original não é armazenada
+diretamente.
+
+Esse procedimento é necessário para criar o primeiro administrador. Não é necessário executar o script toda vez que iniciar o servidor.
+
+
+6. INICIAR O BACKEND
+--------------------
+Ainda dentro da pasta backend, execute:
+
+   node server.js
+
+Quando o servidor iniciar corretamente, o terminal exibirá uma mensagem indicando o endereço local. Com a configuração padrão, acesse:
+   http://localhost:3000
+
+A rota inicial redireciona para /login. Entre com o usuário e a senha cadastrados no passo anterior. Após a autenticação, o sistema redirecionará 
+para /admin.html.
+
+Para encerrar o servidor, volte ao terminal em que ele está sendo executado e pressione Ctrl + C.
+
+
+7. ORDEM RESUMIDA PARA AS PRÓXIMAS EXECUÇÕES
+-------------------------------------------
+Depois que o banco estiver importado, as dependências instaladas e o administrador criado, a inicialização normal exige apenas:
+
+1. Iniciar o MariaDB pelo XAMPP.
+2. Abrir um terminal na pasta backend.
+3. Executar node backend/server.js.
+4. Acessar http://localhost:3000.
+
+O Apache/phpMyAdmin pode ser iniciado quando for necessário administrar o banco pelo navegador. Para o backend, o serviço essencial é o MariaDB.
+
+
+8. PROBLEMAS COMUNS
+-------------------
+Erro informando que SESSION_SECRET não está configurado:
+- Confira se o .env está na raiz do projeto.
+- Verifique se SESSION_SECRET está preenchido e sem erro de digitação.
+
+Erro de conexão com o banco ou ECONNREFUSED:
+- Confira se o serviço MySQL/MariaDB está ativo no XAMPP.
+- Confira DB_HOST e DB_PORT no .env.
+- Verifique se a porta informada é a mesma configurada no XAMPP. Neste ambiente, a referência é 3306.
+
+Erro de acesso negado ao banco:
+- Confira DB_USER e DB_PASSWORD.
+- Teste as mesmas credenciais no phpMyAdmin.
+
+Erro informando que uma dependência não foi encontrada:
+- Entre na pasta raiz e execute npm install.
+- Confira se as dependências utilizadas pelo projeto estão declaradas no package.json.
+
+Login retorna para a tela de acesso:
+- Confira se o administrador foi criado pelo comando node scripts/criar-admin.js.
+- Verifique se o usuário está cadastrado na tabela usuarios e se a coluna ativo está TRUE.
+- Confira se a senha digitada corresponde à senha utilizada no cadastro.
+
+Erro de usuário duplicado durante a criação do administrador:
+- O username informado já existe na tabela usuarios. Escolha outro nome ou utilize a conta já cadastrada.
