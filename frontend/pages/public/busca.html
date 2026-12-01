@@ -10,6 +10,8 @@
     <link rel="stylesheet" href="/css/pages_styles/busca.css">
     <link rel="stylesheet" href="/css/variaveis.css">
 
+    <link rel="icon" type="image/png" href="/assets/img/logo.png">
+
 </head>
 
 <body>
@@ -20,9 +22,19 @@
             </a>
             <nav aria-label="Navegação Principal"> <!-- aria-label define o nome acessível do elemento -->
                 <ul>
-                    <li> <a href="/public/inicio.html">Início</a> </li> <!-- aria-current identifica a página atual na navegação -->
-                    <li> <a href="/public/busca.html" aria-current="page">Cursos e Serviços</a> </li>
-                    <li> <a href="/public/contato.html">Contato</a> </li>
+                    <li> 
+                        <a href="/public/inicio.html">Início</a> 
+                        <img src="/assets/icons/home_icon.svg" alt="Início">
+                    </li> <!-- aria-current identifica a página atual na navegação -->
+
+                    <li> 
+                        <a href="/public/busca.html">Cursos e Serviços</a>
+                        <img src="/assets/icons/curso_icon.svg" alt="Cursos e Serviços">
+                    </li>
+
+                    <li> 
+                        <a href="/public/contato.html" aria-current="page">Contato</a> 
+                        <img src="/assets/icons/contact_icon.svg" alt="Contato">
                 </ul>
             </nav>
         </div>
@@ -55,7 +67,7 @@
 
                     <div id="resultados" class="lista-cursos" aria-live="polite"> <!-- Indica que o conteúdo de um elemento pode ser atualizado dinamicamente e que o leitor de tela deve anunciar essa alteração sem interromper a leitura atual. -->
                         <article class="card card--curso" data-categoria="curso">
-                            <img class="card_imagem" src="" alt="" loading="lazy">
+                            <img class="card_imagem" src="/assets/img/informatica_curso.webp" alt="Curso de Informática" loading="lazy">
                             <h2>Informática Básica</h2>
                             <span class="card_etiqueta">Curso</span>
                             <p>Aprenda o essencial para usar o computador.</p>
@@ -63,7 +75,7 @@
                         </article>
 
                         <article class="card card--curso" data-categoria="curso">
-                            <img class="card_imagem" src="" alt="" loading="lazy">
+                            <img class="card_imagem" src="/assets/img/excel_curso.webp" alt="Excel Avançado" loading="lazy">
                             <h2>Excel Avançado</h2>
                             <span class="card_etiqueta">Curso</span>
                             <p>Domine planilhas e ferramentas do Excel.</p>
@@ -71,7 +83,7 @@
                         </article>
 
                         <article class="card card--servico" data-categoria="servico">
-                            <img class="card_imagem" src="" alt="" loading="lazy">
+                            <img class="card_imagem" src="/assets/img/capacidade_adm_curso.webp" alt="Capacidade Administrativa" loading="lazy">
                             <h2>Capacitação Administrativa</h2>
                             <span class="card_etiqueta">Serviço</span>
                             <p>Desenvolva suas habilidades de gestão e organização.</p>
@@ -79,7 +91,7 @@
                         </article>
 
                         <article class="card card--servico" data-categoria="servico">
-                            <img class="card_imagem" src="" alt="" loading="lazy">
+                            <img class="card_imagem" src="/assets/img/desenv_equipes_curso.webp" alt="Desenvolvimento de Equipes" loading="lazy">
                             <h2>Desenvolvimento de Equipes</h2>
                             <span class="card_etiqueta">Serviço</span>
                             <p>Fortaleça o trabalho em equipe e a liderança.</p>
@@ -87,7 +99,7 @@
                         </article>
 
                         <article class="card card--servico" data-categoria="servico">
-                            <img class="card_imagem" src="" alt="" loading="lazy">
+                            <img class="card_imagem" src="/assets/img/consultoria_curso.webp" alt="Consultoria Empresarial" loading="lazy">
                             <h2>Consultoria Empresarial</h2>
                             <span class="card_etiqueta">Serviço</span>
                             <p>Melhore a gestão do seu negócio.</p>
@@ -95,7 +107,7 @@
                         </article>
 
                         <article class="card card--curso" data-categoria="curso">
-                            <img class="card_imagem" src="" alt="" loading="lazy">
+                            <img class="card_imagem" src="/assets/img/marketing_curso.webp" alt="Marketing Digital" loading="lazy">
                             <h2>Marketing Digital</h2>
                             <span class="card_etiqueta">Curso</span>
                             <p>Aprenda a divulgar seu negócio na internet.</p>
