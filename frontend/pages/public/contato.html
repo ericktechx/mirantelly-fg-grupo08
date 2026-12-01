@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mirantelly | Contatos</title>
+
+    <link rel="stylesheet" href="../../css/pages_styles/contato.css">
+    <link rel="stylesheet" href="../../css/variaveis.css">
+
+    <script src="../../js/contato.js" defer></script>
+</head>
+
+<body>
+    <header class="cabecalho">
+        <div class="container">
+            <a href="inicio.html">
+                <img src="../../assets/img/logo.png" alt="MirantellyLogo" class="cabecalho_logo">
+            </a>
+            <nav aria-label="Navegação Principal"> <!-- aria-label define o nome acessível do elemento -->
+                <ul>
+                    <li> <a href="inicio.html">Início</a> </li> <!-- aria-current identifica a página atual na navegação -->
+                    <li> <a href="busca.html">Cursos e Serviços</a> </li>
+                    <li> <a href="contato.html" aria-current="page">Contato</a> </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="contato">
+        <section class="contato_secao" aria-labelledby="titulo-contato">
+            <div class="container">
+                <h1 id="titulo-contato">Entre em Contato</h1>
+                <p class="contato_descricao">Estamos prontos para tirar suas dúvidas e ajudar você a encontrar o melhor
+                    curso ou serviço.</p>
+
+                <div class="contato_conteudo">
+
+                    <form id="form-contato" class="formulario" method="post">
+                        <p class="formulario_aviso">Os campos marcados com * são obrigatórios.</p>
+
+                        <div class="campo">
+                            <label for="nome">Nome completo *</label>
+                            <input type="text" id="nome" name="nome" placeholder="Seu nome" autocomplete="name" required>
+                        </div>
+
+                        <div class="campo">
+                            <label for="email">E-mail *</label>
+                            <input type="email" id="email" name="email" placeholder="seu@email.com" autocomplete="email" required>
+                        </div>
+
+                        <div class="campo">
+                            <label for="telefone">Telefone *</label>
+                            <input type="tel" id="telefone" name="telefone" placeholder="(11) 98765-4321" autocomplete="tel" required>
+                        </div>
+
+                        <div class="campo">
+                            <label for="mensagem">Mensagem *</label>
+                            <textarea id="mensagem" name="mensagem" placeholder="Digite sua mensagem..." rows="5" required></textarea>
+                        </div>
+
+                        <button type="submit" class="formulario_botao">Enviar mensagem</button>
+
+                        
+                        <p id="retorno-formulario" class="formulario_retorno" role="status"></p> <!-- Exibe o retorno do envio do formulário via JavaScript -->
+                    </form>
+
+                    
+                    <aside class="atendimento" aria-labelledby="titulo-atendimento">
+                        <h2 id="titulo-atendimento">Fale Conosco</h2>
+
+                        <address class="atendimento_contatos">
+                            <ul>
+                                <li>
+                                    Jardim Jovaia<br>
+                                    Guarulhos - SP
+                                </li>
+                                <li>
+                                    <a href="https://wa.me/5511987654321" target="_blank" rel="noopener">(11) 98765-4321</a>
+                                    <span>(WhatsApp)</span>
+                                </li>
+                                <li>
+                                    <a href="mailto:contato@mirantelly.com.br">contato@mirantelly.com.br</a>
+                                </li>
+                            </ul>
+                        </address>
+
+                        <section class="atendimento_horario">
+                            <h3>Atendimento</h3>
+                            <p>Segunda a sexta<br>08h às 18h</p>
+                        </section>
+
+                        <section class="atendimento_redes">
+                            <h3>Siga nossas redes</h3>
+                            <ul class="redes">
+                                <li>
+                                    <a href="" class="redes_link" aria-label="Instagram" target="_blank" rel="noopener">
+                                        <img src="../../assets/img/instagram.svg" alt="">
+                                    </a>
+                                </li>
+                            </ul>
+                        </section>
+                    </aside>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+
+    <footer class="rodape">
+        <div class="container">
+            <p>Jardim Jovaia - Guarulhos/SP</p>
+            <p>(11) 98765-4321</p>
+            <p>contato@mirantelly.com.br</p>
+        </div>
+    </footer>
+
+    
+</body>
+</html>

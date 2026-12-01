@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mirantelly | Cursos e Serviços</title>
+
+    <link rel="stylesheet" href="../../css/pages_styles/busca.css">
+    <link rel="stylesheet" href="../../css/variaveis.css">
+
+    <script src="../../js/busca.js" defer></script>
+</head>
+
+<body>
+    <header class="cabecalho">
+        <div class="container">
+            <a href="inicio.html">
+                <img src="../../assets/img/logo.png" alt="MirantellyLogo" class="cabecalho_logo">
+            </a>
+            <nav aria-label="Navegação Principal"> <!-- aria-label define o nome acessível do elemento -->
+                <ul>
+                    <li> <a href="inicio.html">Início</a> </li> <!-- aria-current identifica a página atual na navegação -->
+                    <li> <a href="busca.html" aria-current="page">Cursos e Serviços</a> </li>
+                    <li> <a href="contato.html">Contato</a> </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="busca">
+        <section class="busca_catalogo" aria-labelledby="titulo-busca">
+            <div class="container">
+                <h1 id="titulo-busca">Cursos e Serviços Disponíveis</h1>
+                <p class="busca_descricao">Confira abaixo os cursos e serviços cadastrados na Mirantelly</p>
+
+                <div class="catalogo">
+                    <aside class="filtros" aria-label="Filtros de Pesquisa">
+                        <form action="" id="form-busca" class="filtros_form" role="search">
+                            <div class="campo">
+                                <label for="categoria">Filtrar por categoria</label>
+                                <select name="categoria" id="categoria">
+                                    <option value="">Todas as categorias</option>
+                                    <option value="curso">Cursos</option>
+                                    <option value="servico">Serviços</option>
+                                </select>
+                            </div>
+
+                            <div class="campo">
+                                <label for="busca" class="visualmente-oculto">Buscar cursos e serviços</label>
+                                <input type="search" id="busca" name="busca" placeholder="Buscar...">
+                            </div>
+                        </form>
+                    </aside>
+
+                    <div id="resultados" class="lista-cursos" aria-live="polite"> <!-- Indica que o conteúdo de um elemento pode ser atualizado dinamicamente e que o leitor de tela deve anunciar essa alteração sem interromper a leitura atual. -->
+                        <article class="card card--curso" data-categoria="curso">
+                            <img class="card_imagem" src="" alt="" loading="lazy">
+                            <h2>Informática Básica</h2>
+                            <span class="card_etiqueta">Curso</span>
+                            <p>Aprenda o essencial para usar o computador.</p>
+                            <button type="button" class="card_botao" aria-label="Ver mais sobre Informática Básica">Ver mais</button>
+                        </article>
+
+                        <article class="card card--curso" data-categoria="curso">
+                            <img class="card_imagem" src="" alt="" loading="lazy">
+                            <h2>Excel Avançado</h2>
+                            <span class="card_etiqueta">Curso</span>
+                            <p>Domine planilhas e ferramentas do Excel.</p>
+                            <button type="button" class="card_botao" aria-label="Ver mais sobre Excel Avançado">Ver mais</button>
+                        </article>
+
+                        <article class="card card--servico" data-categoria="servico">
+                            <img class="card_imagem" src="" alt="" loading="lazy">
+                            <h2>Capacitação Administrativa</h2>
+                            <span class="card_etiqueta">Serviço</span>
+                            <p>Desenvolva suas habilidades de gestão e organização.</p>
+                            <button type="button" class="card_botao" aria-label="Ver mais sobre Capacitação Administrativa">Ver mais</button>
+                        </article>
+
+                        <article class="card card--servico" data-categoria="servico">
+                            <img class="card_imagem" src="" alt="" loading="lazy">
+                            <h2>Desenvolvimento de Equipes</h2>
+                            <span class="card_etiqueta">Serviço</span>
+                            <p>Fortaleça o trabalho em equipe e a liderança.</p>
+                            <button type="button" class="card_botao" aria-label="Ver mais sobre Desenvolvimento de Equipes">Ver mais</button>
+                        </article>
+
+                        <article class="card card--servico" data-categoria="servico">
+                            <img class="card_imagem" src="" alt="" loading="lazy">
+                            <h2>Consultoria Empresarial</h2>
+                            <span class="card_etiqueta">Serviço</span>
+                            <p>Melhore a gestão do seu negócio.</p>
+                            <button type="button" class="card_botao" aria-label="Ver mais sobre Consultoria Empresarial">Ver mais</button>
+                        </article>
+
+                        <article class="card card--curso" data-categoria="curso">
+                            <img class="card_imagem" src="" alt="" loading="lazy">
+                            <h2>Marketing Digital</h2>
+                            <span class="card_etiqueta">Curso</span>
+                            <p>Aprenda a divulgar seu negócio na internet.</p>
+                            <button type="button" class="card_botao" aria-label="Ver mais sobre Marketing Digital">Ver mais</button>
+                        </article>
+
+                        <p id="sem-resultados" class="busca_vazio" hidden>Nenhum curso ou serviço encontrado.</p> <!--Exibido quando nenhum resultado corresponde aos filtros-->
+
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="rodape">
+        <div class="container">
+            <p>Jardim Jovaia - Guarulhos/SP</p>
+            <p>(11) 98765-4321</p>
+            <p>contato@mirantelly.com.br</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

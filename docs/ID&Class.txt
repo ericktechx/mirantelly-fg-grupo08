@@ -35,6 +35,44 @@ Pages - Classes
 .formulario
 .campo
 
+--Busca
+.cabecalho
+.container
+.cabecalho_logo
+.busca
+.busca_catalogo
+.busca_descricao
+.catalogo
+.filtros
+.filtros_form
+.campo
+.visualmente-oculto
+.lista-cursos
+.card
+.card--curso
+.card--servico
+.card_imagem
+.card_etiqueta
+.card_botao
+.busca_vazio
+.rodape
+
+--Contato
+.contato
+.contato_secao
+.contato_descricao
+.contato_conteudo
+.formulario
+.formulario_aviso
+.formulario_botao
+.formulario_retorno
+.atendimento
+.atendimento_contatos
+.atendimento_horario
+.atendimento_redes
+.redes
+.redes_link
+
 
 Pages - ID
 
@@ -61,3 +99,21 @@ Pages - ID
 #login-user
 #login-passoword
 #login_mensagem
+
+--Busca
+#titulo-busca
+#form-busca
+#categoria
+#busca
+#resultados
+#sem-resultados
+
+--Contato
+#titulo-contato
+#form-contato
+#nome
+#email
+#telefone
+#mensagem
+#retorno-formulario
+#titulo-atendimento
