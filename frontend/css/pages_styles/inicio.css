@@ -1,0 +1,60 @@
+.inicio_apresentacao {
+    padding: 60px 0;
+    background-color: var(--cinza-claro);
+    text-align: center;
+}
+
+.inicio_apresentacao h1,
+.inicio_apresentacao p {
+    max-width: 650px;
+    margin: 0 auto 15px;
+}
+
+.inicio_apresentacao a {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 10px 20px;
+    border-radius: 10px;
+    background-color: var(--azul-marinho);
+    color: var(--branco);
+    text-decoration: none;
+}
+
+.inicio_apresentacao a:hover {
+    background-color: var(--azul-petroleo);
+}
+
+.inicio_cursos {
+    padding: 40px 0;
+    text-align: center;
+}
+
+.lista-cursos {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.card {
+    padding: 20px;
+    border: 1px solid var(--cinza-borda);
+    border-radius: 10px;
+    background-color: var(--branco);
+}
+
+.card p {
+    margin: 0;
+}
+
+@media (max-width: 900px) {
+    .lista-cursos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    .lista-cursos {
+        grid-template-columns: 1fr;
+    }
+}

@@ -13,37 +13,30 @@
     text-align: center;
 }
 
-.cabecalho {
+.login .cabecalho {
     padding: 20px;
+    border: 0;
 }
 
-.cabecalho .container {
+.login .cabecalho .container {
     text-align: center;
 }
 
-.cabecalho_logo {
+.login .cabecalho_logo {
     width: 100px;
     height: auto;
+    margin: 0 auto;
 }
 
-.formulario {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-}
-
-.campo {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-}
-
-.campo input {
-    padding: 10px;
-    border-radius: 10px;
-}
-
-.formulario button {
+.login .formulario button {
     padding: 8px;
-    cursor: pointer;
+}
+
+#login-mensagem {
+    margin: 0;
+    font-size: var(--fonte-pequena);
+}
+
+#login-mensagem:empty {
+    display: none;
 }
