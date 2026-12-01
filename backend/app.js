@@ -1,5 +1,6 @@
 // Importações
 const express = require('express');
+const app = express();
 const session = require('express-session');
 const path = require('path');
 
@@ -7,22 +8,24 @@ require('dotenv').config({
     path: path.resolve(__dirname, '..', '.env')
 });
 
-const authRoutes = require('./routes/auth_routes');
-const exigirAutenticacao = require('./middlewares/auth_middleware');
-
-const app = express();
-
 const frontend = path.resolve(__dirname, '..', 'frontend');
+
+// Rotas
+const authRoutes = require('./routes/auth_routes');
+const pageRoutes = require('./routes/page_routes');
+const adminRoutes = require('./routes/admin_routes')
 
 
 // Configurações do Express.
 app.use(express.urlencoded({ extended: false }));
 app.use(express.json());
 
+
 // Arquivos estáticos do front-end, para quando rodar "server.js", arquivos/links/img funcionarem
 app.use('/css', express.static(path.join(frontend, 'css')));
 app.use('/js', express.static(path.join(frontend, 'js')));
 app.use('/assets', express.static(path.join(frontend, 'assets')));
+app.use('/public', express.static(path.join(frontend, 'pages/public')));
 
 
 // Configuração de sessões.
@@ -43,25 +46,10 @@ app.use(session({
 }));
 
 
-// Página privada de login.
-app.get('/login', (req, res) => {
-    res.sendFile(path.join(frontend, 'pages', 'private', 'login.html'));
-});
-
-// Página administrativa protegida.
-app.get('/admin.html', exigirAutenticacao, (req, res) => {
-    res.sendFile(path.join(frontend, 'pages', 'private', 'admin.html'));
-});
-
-
-// Rotas de autenticação.
+// Rotas de autenticação e de páginas
 app.use(authRoutes);
-
-
-// Rota inicial. Logar para acessar painel admin
-app.get('/', (req, res) => {
-    res.redirect('/login');
-});
+app.use('/', pageRoutes);
+app.use('/', adminRoutes);
 
 
 // Tratamento de erros.
