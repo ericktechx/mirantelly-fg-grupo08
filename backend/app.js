@@ -17,7 +17,7 @@ const adminRoutes = require('./routes/admin_routes')
 
 
 // Configurações do Express.
-app.use(express.urlencoded({ extended: false }));
+app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 
 
