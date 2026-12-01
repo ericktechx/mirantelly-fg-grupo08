@@ -1,0 +1,93 @@
+.contato_secao {
+    padding: 40px 0;
+}
+
+.contato_secao h1,
+.contato_descricao {
+    text-align: center;
+}
+
+.contato_descricao {
+    max-width: 650px;
+    margin: 0 auto 15px;
+}
+
+.contato_conteudo {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 20px;
+    max-width: 900px;
+    margin: 30px auto 0;
+}
+
+.contato .formulario,
+.atendimento {
+    padding: 20px;
+    border: 1px solid var(--cinza-borda);
+    border-radius: 10px;
+}
+
+.formulario_aviso,
+.formulario_retorno {
+    margin: 0;
+    font-size: var(--fonte-pequena);
+}
+
+.formulario_retorno:empty {
+    display: none;
+}
+
+.formulario_botao {
+    align-self: flex-start;
+}
+
+.atendimento {
+    background-color: var(--cinza-claro);
+    overflow-wrap: anywhere;
+}
+
+.atendimento_contatos {
+    font-style: normal;
+}
+
+.atendimento_contatos ul,
+.redes {
+    padding: 0;
+    list-style: none;
+}
+
+.atendimento_contatos li {
+    margin-bottom: 15px;
+}
+
+.atendimento_horario,
+.atendimento_redes {
+    margin-top: 20px;
+}
+
+.redes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0;
+}
+
+.redes_link {
+    display: inline-block;
+    padding: 8px;
+    border: 1px solid var(--cinza-borda);
+    border-radius: 10px;
+    background-color: var(--branco);
+}
+
+.redes_link img {
+    display: block;
+    width: 24px;
+    height: 24px;
+}
+
+@media (max-width: 800px) {
+    .contato_conteudo {
+        grid-template-columns: 1fr;
+    }
+}
