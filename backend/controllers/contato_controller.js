@@ -36,6 +36,51 @@ async function enviarMensagem(req, res) {
     }
 }
 
+
+async function listarMensagens(req, res) {
+    try {
+        const mensagens = await mensagemContato.listarMensagens();
+
+        return res.status(200).json(mensagens);
+
+    } catch (erro) {
+        console.error('Erro ao listar mensagens:', erro);
+
+        return res.status(500).json({
+            mensagem: 'Erro ao buscar mensagens.'
+        });
+    }
+}
+
+
+async function marcarComoLida(req, res) {
+    try {
+        const id = Number(req.params.id);
+
+        if (!Number.isInteger(id) || id <= 0) {
+            return res.status(400).json({
+                mensagem: 'Identificador inválido.'
+            });
+        }
+
+        await mensagemContato.marcarComoLida(id);
+
+        return res.status(200).json({
+            mensagem: 'Mensagem marcada como lida.'
+        });
+
+    } catch (erro) {
+        console.error('Erro ao atualizar mensagem:', erro);
+
+        return res.status(500).json({
+            mensagem: 'Erro ao atualizar mensagem.'
+        });
+    }
+}
+
+
 module.exports = {
-    enviarMensagem
+    enviarMensagem,
+    listarMensagens,
+    marcarComoLida
 };
