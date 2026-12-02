@@ -10,6 +10,8 @@
     <link rel="stylesheet" href="/css/pages_styles/busca.css">
     <link rel="stylesheet" href="/css/variaveis.css">
 
+    <link rel="icon" type="image/png" href="/assets/img/logo.png">
+
 </head>
 
 <body>
@@ -20,9 +22,19 @@
             </a>
             <nav aria-label="Navegação Principal"> <!-- aria-label define o nome acessível do elemento -->
                 <ul>
-                    <li> <a href="/public/inicio.html">Início</a> </li> <!-- aria-current identifica a página atual na navegação -->
-                    <li> <a href="/public/busca.html" aria-current="page">Cursos e Serviços</a> </li>
-                    <li> <a href="/public/contato.html">Contato</a> </li>
+                    <li> 
+                        <a href="/public/inicio.html">Início</a> 
+                        <img src="/assets/icons/home_icon.svg" alt="Início">
+                    </li> <!-- aria-current identifica a página atual na navegação -->
+
+                    <li> 
+                        <a href="/public/busca.html" aria-current="page">Cursos e Serviços</a>
+                        <img src="/assets/icons/curso_icon.svg" alt="Cursos e Serviços">
+                    </li>
+
+                    <li> 
+                        <a href="/public/contato.html">Contato</a> 
+                        <img src="/assets/icons/contact_icon.svg" alt="Contato">
                 </ul>
             </nav>
         </div>
@@ -38,9 +50,9 @@
                     <aside class="filtros" aria-label="Filtros de Pesquisa">
                         <form action="" id="form-busca" class="filtros_form" role="search">
                             <div class="campo">
-                                <label for="categoria">Filtrar por categoria</label>
+                                <label for="categoria">Filtrar por tipo</label>
                                 <select name="categoria" id="categoria">
-                                    <option value="">Todas as categorias</option>
+                                    <option value="">Todos os tipos</option>
                                     <option value="curso">Cursos</option>
                                     <option value="servico">Serviços</option>
                                 </select>
@@ -53,61 +65,45 @@
                         </form>
                     </aside>
 
-                    <div id="resultados" class="lista-cursos" aria-live="polite"> <!-- Indica que o conteúdo de um elemento pode ser atualizado dinamicamente e que o leitor de tela deve anunciar essa alteração sem interromper a leitura atual. -->
-                        <article class="card card--curso" data-categoria="curso">
-                            <img class="card_imagem" src="" alt="" loading="lazy">
-                            <h2>Informática Básica</h2>
-                            <span class="card_etiqueta">Curso</span>
-                            <p>Aprenda o essencial para usar o computador.</p>
-                            <button type="button" class="card_botao" aria-label="Ver mais sobre Informática Básica">Ver mais</button>
-                        </article>
-
-                        <article class="card card--curso" data-categoria="curso">
-                            <img class="card_imagem" src="" alt="" loading="lazy">
-                            <h2>Excel Avançado</h2>
-                            <span class="card_etiqueta">Curso</span>
-                            <p>Domine planilhas e ferramentas do Excel.</p>
-                            <button type="button" class="card_botao" aria-label="Ver mais sobre Excel Avançado">Ver mais</button>
-                        </article>
-
-                        <article class="card card--servico" data-categoria="servico">
-                            <img class="card_imagem" src="" alt="" loading="lazy">
-                            <h2>Capacitação Administrativa</h2>
-                            <span class="card_etiqueta">Serviço</span>
-                            <p>Desenvolva suas habilidades de gestão e organização.</p>
-                            <button type="button" class="card_botao" aria-label="Ver mais sobre Capacitação Administrativa">Ver mais</button>
-                        </article>
-
-                        <article class="card card--servico" data-categoria="servico">
-                            <img class="card_imagem" src="" alt="" loading="lazy">
-                            <h2>Desenvolvimento de Equipes</h2>
-                            <span class="card_etiqueta">Serviço</span>
-                            <p>Fortaleça o trabalho em equipe e a liderança.</p>
-                            <button type="button" class="card_botao" aria-label="Ver mais sobre Desenvolvimento de Equipes">Ver mais</button>
-                        </article>
-
-                        <article class="card card--servico" data-categoria="servico">
-                            <img class="card_imagem" src="" alt="" loading="lazy">
-                            <h2>Consultoria Empresarial</h2>
-                            <span class="card_etiqueta">Serviço</span>
-                            <p>Melhore a gestão do seu negócio.</p>
-                            <button type="button" class="card_botao" aria-label="Ver mais sobre Consultoria Empresarial">Ver mais</button>
-                        </article>
-
-                        <article class="card card--curso" data-categoria="curso">
-                            <img class="card_imagem" src="" alt="" loading="lazy">
-                            <h2>Marketing Digital</h2>
-                            <span class="card_etiqueta">Curso</span>
-                            <p>Aprenda a divulgar seu negócio na internet.</p>
-                            <button type="button" class="card_botao" aria-label="Ver mais sobre Marketing Digital">Ver mais</button>
-                        </article>
-
-                        <p id="sem-resultados" class="busca_vazio" hidden>Nenhum curso ou serviço encontrado.</p> <!--Exibido quando nenhum resultado corresponde aos filtros-->
-
+                    <div id="resultados" class="lista-cursos" aria-live="polite">
+                        <p id="busca-status" class="busca_vazio" role="status">Carregando cursos e serviços...</p>
+                        <p id="sem-resultados" class="busca_vazio" hidden>Nenhum curso ou serviço encontrado.</p>
                     </div>
                 </div>
             </div>
         </section>
+
+        <template id="modelo-card">
+            <article class="card">
+                <img class="card_imagem" src="/assets/img/padrao_curso.webp" alt="" loading="lazy">
+                <h2></h2>
+                <span class="card_etiqueta"></span>
+                <p></p>
+                <button type="button" class="card_botao">Ver mais</button>
+            </article>
+        </template>
+
+        <dialog id="detalhes" class="detalhes" aria-labelledby="detalhes-nome">
+            <img class="detalhes_imagem" src="/assets/img/padrao_curso.webp" alt="" loading="lazy">
+            <h2 id="detalhes-nome"></h2>
+            <dl>
+                <dt>Tipo</dt>
+                <dd id="detalhes-tipo"></dd>
+                <dt>Categoria</dt>
+                <dd id="detalhes-categoria"></dd>
+                <dt>Descrição</dt>
+                <dd id="detalhes-descricao"></dd>
+                <dt>Carga Horária</dt>
+                <dd id="detalhes-carga"></dd>
+                <dt>Valor</dt>
+                <dd id="detalhes-valor"></dd>
+                <dt>Modalidade</dt>
+                <dd id="detalhes-modalidade"></dd>
+            </dl>
+            <form method="dialog">
+                <button type="submit" autofocus>Fechar</button>
+            </form>
+        </dialog>
     </main>
 
     <footer class="rodape">

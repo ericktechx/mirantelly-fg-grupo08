@@ -95,15 +95,26 @@ nav ul {
     list-style: none;
 }
 
+nav li {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
 nav a {
     color: var(--azul-marinho);
     text-decoration: none;
 }
 
-nav a:hover,
-nav a[aria-current='page'] {
+nav a:hover {
     text-decoration: underline;
     text-underline-offset: 5px;
+}
+
+nav img {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
 }
 
 .rodape {
