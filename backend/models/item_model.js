@@ -13,14 +13,25 @@ async function cadastrarCurso(dados) {
             [dados.categoria]
         );
 
+        const tipos = {
+            curso: 'Curso',
+            servico: 'Serviço'
+        };
+
         const [tipo] = await conexao.query(
             'SELECT id FROM tipos WHERE nome = ?',
-            ['Curso']
+            [tipos[dados.tipo]]
         );
+
+        const modalidades = {
+            presencial: 'Presencial',
+            online: 'Online',
+            hibrido: 'Híbrido'
+        };
 
         const [modalidade] = await conexao.query(
             'SELECT id FROM modalidades WHERE nome = ?',
-            [dados.modalidade]
+            [modalidades[dados.modalidade]]
         );
 
         const [status] = await conexao.query(
@@ -64,4 +75,48 @@ async function cadastrarCurso(dados) {
     }
 }
 
-module.exports = { cadastrarCurso };
+// Listar cursos e serviços cadastrados.
+async function listarCursos() {
+    const registros = await bd.query(`
+        SELECT
+            i.id,
+            i.nome,
+            i.descricao,
+            c.nome AS categoria,
+
+            CASE t.nome
+                WHEN 'Curso' THEN 'curso'
+                WHEN 'Serviço' THEN 'servico'
+            END AS tipo,
+
+            CASE m.nome
+                WHEN 'Presencial' THEN 'presencial'
+                WHEN 'Online' THEN 'online'
+                WHEN 'Híbrido' THEN 'hibrido'
+            END AS modalidade,
+
+            i.carga_horaria AS carga,
+            i.valor,
+            s.nome AS status
+
+        FROM itens_catalogo i
+
+        INNER JOIN categorias c ON i.categoria_id = c.id
+        INNER JOIN tipos t ON i.tipo_id = t.id
+        INNER JOIN modalidades m ON i.modalidade_id = m.id
+        INNER JOIN status s ON i.status_id = s.id
+
+        WHERE s.nome = 'Ativo'
+
+        ORDER BY i.id ASC
+    `);
+
+    return registros.map(item => ({
+        ...item,
+        id: String(item.id),
+        carga: item.carga == null ? null : Number(item.carga),
+        valor: item.valor == null ? null : Number(item.valor)
+    }));
+}
+
+module.exports = { cadastrarCurso, listarCursos };

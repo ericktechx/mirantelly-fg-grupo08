@@ -55,6 +55,8 @@ Pages - Classes
 .card_etiqueta
 .card_botao
 .busca_vazio
+.detalhes
+.detalhes_imagem
 .rodape
 
 --Contato
@@ -80,6 +82,7 @@ Pages - ID
 #admin-form
 #admin-etapa-formulario
 #admin-nome
+#admin-tipo
 #admin-cat-perg
 #admin-cat-sim
 #admin-cat-nao
@@ -107,6 +110,16 @@ Pages - ID
 #busca
 #resultados
 #sem-resultados
+#busca-status
+#modelo-card
+#detalhes
+#detalhes-nome
+#detalhes-tipo
+#detalhes-categoria
+#detalhes-descricao
+#detalhes-carga
+#detalhes-valor
+#detalhes-modalidade
 
 --Contato
 #titulo-contato

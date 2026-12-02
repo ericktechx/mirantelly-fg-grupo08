@@ -40,7 +40,6 @@
                 </ul>
             </nav>
             
-            <button type="button" id="admin-logoff">Sair</button>
         </div>
     </header>
 
@@ -58,25 +57,17 @@
                         <label for="admin-nome">Nome do Curso ou Serviço</label>
                         <input type="text" id="admin-nome" name="nome" placeholder="Ex.: Informática Básica" required>
                     </div>
+
+                    <div class="campo">
+                        <label for="admin-tipo">Tipo</label>
+                        <select id="admin-tipo" name="tipo" required>
+                            <option value="">Selecione o tipo</option>
+                            <option value="curso">Curso</option>
+                            <option value="servico">Serviço</option>
+                        </select>
+                    </div>
                     
-                    <!-- Escolher uma categoria existente ou adicionar o curso com uma categoria nova -->
-                     <div class="campo">
-                        <span id="admin-cat-perg">Usar uma categoria já cadastrada?</span>
-
-                        <div class="opcoes" role="radiogroup" aria-labelledby="admin-cat-perg">  <!-- Recursos de acessibilidade para entenderam o recursos que estão sendo colocados -->
-                            <label for="admin-cat-sim">
-                                <input type="radio" id="admin-cat-sim" name="usar-cat" value="sim" checked>
-                                Sim
-                            </label>
-
-                            <label for="admin-cat-nao">
-                                <input type="radio" id="admin-cat-nao" name="usar-cat" value="nao">
-                                Não
-                            </label>
-                        </div>
-                     </div>
-
-                     <!-- Se selecionar Sim, essa será lista suspensa que irá aparecer através do Banco de Dados -->
+                     <!-- Selecionar categoria -->
                       <div class="campo" id="admin-sel-box">
                         <label for="admin-cat-sel">Categoria</label>
                         <select name="categoria" id="admin-cat-sel" required>
@@ -89,12 +80,6 @@
                             <option value="Consultoria Empresarial">Consultoria Empresarial</option>
                         </select>
                       </div>
-
-                    <!-- Se selecionar Não, essa será apenas a caixa de texto para adicionar uma nova categoria para Banco de Dados -->
-                     <div class="campo" id="admin-nova-box" hidden>
-                        <label for="admin-cat-nova">Nova Categoria</label>
-                        <input type="text" id="admin-cat-nova" name="categoria" placeholder="Ex:. Idiomas" maxlength="60" disabled>
-                     </div>
 
                      <div class="campo">
                         <label for="admin-descricao">Descrição</label>
@@ -118,7 +103,7 @@
                         </div>
                         
                         <div class="campo">
-                            <label for="admin-valor">Valor (opcional)</label>
+                            <label for="admin-valor">Valor</label>
                             <input type="number" id="admin-valor" name="valor" min="0" step="0.01" placeholder="Ex.: 250.00">
                         </div>
 

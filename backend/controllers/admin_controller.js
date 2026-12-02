@@ -5,6 +5,7 @@ async function cadastrarCurso(req, res) {
     try {
         const {
             nome,
+            tipo,
             categoria,
             descricao,
             carga,
@@ -14,15 +15,39 @@ async function cadastrarCurso(req, res) {
         } = req.body;
 
         // Validar campos obrigatórios.
-        if (!nome || !categoria || !descricao || !modalidade || !status) {
+        if (!nome || !tipo || !categoria || !descricao || !modalidade || !status) {
             return res.status(400).json({
                 erro: 'Preencha todos os campos obrigatórios.'
+            });
+        }
+
+        // Validar tipo do cadastro
+        if (!['curso', 'servico'].includes(tipo)) {
+            return res.status(400).json({
+                erro: 'Tipo inválido.'
+            })
+        }
+
+        // Validar categorias permitidas.
+        const categoriasPermitidas = [
+            'Informática',
+            'Administração',
+            'Gestão',
+            'Marketing',
+            'Desenvolvimento de Equipes',
+            'Consultoria Empresarial'
+        ];
+
+        if (!categoriasPermitidas.includes(categoria)) {
+            return res.status(400).json({
+                erro: 'Categoria inválida.'
             });
         }
 
         // Preparar dados para o model.
         const dados = {
             nome: nome.trim(),
+            tipo,
             categoria,
             descricao: descricao.trim(),
             carga: carga ? Number(carga) : null,
