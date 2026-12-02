@@ -15,6 +15,7 @@ const authRoutes = require('./routes/auth_routes');
 const pageRoutes = require('./routes/page_routes');
 const adminRoutes = require('./routes/admin_routes');
 const itemModel = require('./models/item_model');
+const contatoRoutes = require('./routes/contato_routes');
 
 
 // Configurações do Express.
@@ -152,6 +153,7 @@ app.get('/api/cursos', async (req, res) => {
 app.use(authRoutes);
 app.use('/', pageRoutes);
 app.use('/', adminRoutes);
+app.use('/', contatoRoutes);
 
 
 // Tratamento de erros.
