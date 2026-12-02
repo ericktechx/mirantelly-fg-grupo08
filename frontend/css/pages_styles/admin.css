@@ -75,6 +75,23 @@
     background-color: var(--cinza-claro);
 }
 
+.link-mensagens {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border: 1px solid var(--azul-petroleo);
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.link-mensagens:hover {
+    border: 1px solid var(--azul-marinho);
+    transform: translateY(-2px);
+}
+
 @media (max-width: 500px) {
     .admin__extras {
         grid-template-columns: 1fr;

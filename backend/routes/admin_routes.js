@@ -12,6 +12,11 @@ router.get('/admin.html', exigirAutenticacao, (req, res) => {
     res.sendFile(path.join(frontend, 'pages', 'private', 'admin.html'));
 });
 
+// Página de mensagens protegida.
+router.get('/admin/mensagens', exigirAutenticacao, (req, res) => {
+    res.sendFile(path.join(frontend, 'pages', 'private', 'mensagens.html'));
+});
+
 // Cadastrar curso.
 router.post('/admin/cursos', exigirAutenticacao, adminController.cadastrarCurso);
 
