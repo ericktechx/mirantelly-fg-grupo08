@@ -1,0 +1,125 @@
+.mensagens_secao {
+    padding: 40px 0;
+}
+
+.mensagens_secao h1,
+.mensagens_descricao {
+    text-align: center;
+}
+
+.mensagens_descricao {
+    margin-bottom: 25px;
+}
+
+.mensagens_acoes {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.mensagens_acoes a {
+    color: var(--azul-petroleo);
+}
+
+.mensagens_status {
+    margin: 0 0 15px;
+    text-align: center;
+    font-size: var(--fonte-pequena);
+}
+
+.lista-mensagens {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.mensagem-card {
+    padding: 20px;
+    border: 1px solid var(--cinza-borda);
+    border-radius: 10px;
+    background-color: var(--branco);
+    overflow-wrap: anywhere;
+}
+
+.mensagem-card--nao-lida {
+    border-left: 4px solid var(--turquesa);
+}
+
+.mensagem_cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.mensagem_cabecalho h2 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.mensagem_status {
+    padding: 3px 8px;
+    border-radius: 5px;
+    background-color: var(--cinza-claro);
+    font-size: var(--fonte-pequena);
+}
+
+.mensagem_status--nao-lida {
+    color: var(--azul-marinho);
+    background-color: var(--cinza-claro);
+    font-weight: bold;
+}
+
+.mensagem_dados {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px 20px;
+    margin: 0 0 12px;
+    font-size: var(--fonte-pequena);
+}
+
+.mensagem_dados a {
+    color: var(--azul-petroleo);
+}
+
+.mensagem_conteudo {
+    margin: 0 0 15px;
+    white-space: pre-wrap;
+}
+
+.mensagem_botao {
+    font-size: var(--fonte-pequena);
+}
+
+.link-admin {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border: 1px solid var(--azul-petroleo);
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.link-admin:hover {
+    border: 1px solid var(--azul-marinho);
+    transform: translateY(-2px);
+}
+
+@media (max-width: 500px) {
+    .mensagens_acoes {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .mensagens_acoes button {
+        width: 100%;
+    }
+}
