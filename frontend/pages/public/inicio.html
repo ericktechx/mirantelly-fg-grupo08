@@ -22,18 +22,18 @@
             </a>
             <nav aria-label="Navegação Principal"> <!--aria-label define o nome acessível do elemento-->
                 <ul>
-                    <li> 
-                        <a href="/public/inicio.html" aria-current="page">Início</a> 
+                    <li>
+                        <a href="/public/inicio.html" aria-current="page">Início</a>
                         <img src="/assets/icons/home_icon.svg" alt="Início">
                     </li> <!-- aria-current identifica a página atual na navegação -->
 
-                    <li> 
+                    <li>
                         <a href="/public/busca.html">Cursos e Serviços</a>
                         <img src="/assets/icons/curso_icon.svg" alt="Cursos e Serviços">
                     </li>
 
-                    <li> 
-                        <a href="/public/contato.html">Contato</a> 
+                    <li>
+                        <a href="/public/contato.html">Contato</a>
                         <img src="/assets/icons/contact_icon.svg" alt="Contato">
                     </li>
                 </ul>
@@ -44,10 +44,16 @@
     <main class="inicio">
         <section class="inicio_apresentacao">
             <div class="container">
-                <h1>Solução em Capacitação e Gestão para o seu Futuro</h1>
-                <p>A Mirantelly oferece cursos profissionalizantes, capacitação administrativa, desenvolvimento de
-                    equipes e consultoria empresarial.</p>
-                <a href="/public/busca.html">Conheça nossos Cursos</a>
+                <div class="inicio_texto">
+                    <h1>Solução em Capacitação e Gestão para o seu Futuro</h1>
+
+                    <p>A Mirantelly oferece cursos profissionalizantes, capacitação administrativa, desenvolvimento de
+                        equipes e consultoria empresarial.</p>
+
+                    <a href="/public/busca.html">Conheça nossos Cursos</a>
+                </div>
+
+                <img src="/assets/img/apresen_mirantelly.webp" alt="Foto de Apresentação" class="inicio_imagem">
             </div>
         </section>
 
@@ -56,21 +62,29 @@
                 <h2>Nossos Cursos/Serviços</h2>
                 <div class="lista-cursos">
                     <article class="card card--profissional">
+                        <img src="/assets/img/profissional_curso.webp" alt="Foto de Curso Profissional"
+                            class="card_imagem" loading="lazy">
                         <h3>Cursos Profissionalizantes</h3>
                         <p>Mais qualificação para o seu futuro</p>
                     </article>
 
                     <article class="card card--administrativa">
+                        <img src="/assets/img/capacidade_adm_curso.webp" alt="Foto de Curso Administrativo"
+                            class="card_imagem" loading="lazy">
                         <h3>Capacitação Administrativa</h3>
                         <p>Desenvolva suas habilidades</p>
                     </article>
 
                     <article class="card card--desenvolvimento">
+                        <img src="/assets/img/desenv_equipes_curso.webp" alt="Foto de Curso em Equipe"
+                            class="card_imagem" loading="lazy">
                         <h3>Desenvolvimento de Equipes</h3>
                         <p>Pessoas preparadas resultados melhores</p>
                     </article>
 
                     <article class="card card--consultoria">
+                        <img src="/assets/img/consultoria_curso.webp" alt="Foto de Curso de Consultoria"
+                            class="card_imagem" loading="lazy">
                         <h3>Consultoria Empresarial</h3>
                         <p>Melhore a gestão do seu negócio</p>
                     </article>
