@@ -51,7 +51,7 @@
         <div class="container">
             <h1>Cadastro de Cursos e Serviços</h1>
 
-            <p>Preencha os camapos abaixo para adicionar um novo curso ou serviço</p>
+            <p>Preencha os campos abaixo para adicionar um novo curso ou serviço</p>
 
             <form action="/admin/cursos" id="admin-form" class="formulario" method="post">
                 <fieldset id="admin-etapa">
@@ -59,7 +59,7 @@
                     
                     <div class="campo">
                         <label for="admin-nome">Nome do Curso ou Serviço</label>
-                        <input type="text" id="admin-nome" name="nome" placeholder="Ex.: Informática Básica" required>
+                        <input type="text" id="admin-nome" name="nome" placeholder="Ex.: Informática Básica" maxlength="150" required>
                     </div>
 
                     <div class="campo">
@@ -93,7 +93,7 @@
                      <div class="admin__extras">
                         <div class="campo">
                             <label for="admin-carga">Carga Horária</label>
-                            <input type="number" id="admin-carga" name="carga" min="1" placeholder="Ex.: 40">
+                            <input type="number" id="admin-carga" name="carga" min="1" placeholder="Ex.: 40" max="10000">
                         </div>
 
                         <div class="campo">
@@ -108,7 +108,7 @@
                         
                         <div class="campo">
                             <label for="admin-valor">Valor</label>
-                            <input type="number" id="admin-valor" name="valor" min="0" step="0.01" placeholder="Ex.: 250.00">
+                            <input type="number" id="admin-valor" name="valor" min="0" step="0.01" placeholder="Ex.: 250.00" max="9999.99">
                         </div>
 
                         <div class="campo">
