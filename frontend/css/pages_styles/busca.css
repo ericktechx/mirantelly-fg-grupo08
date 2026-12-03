@@ -52,6 +52,26 @@
     padding: 15px;
     border: 1px solid var(--cinza-borda);
     border-radius: 10px;
+    background-color: var(--branco);
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+}
+
+/* Animação dos cards */
+@media (hover: hover) {
+    #resultados .card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 18px rgba(0, 43, 80, 0.12);
+        border-color: var(--turquesa);
+    }
+}
+
+/* Destaque durante a navegação por teclado */
+#resultados .card:focus-within {
+    border-color: var(--turquesa);
+    box-shadow: 0 8px 18px rgba(0, 43, 80, 0.12);
 }
 
 .card h2 {
@@ -150,4 +170,85 @@
 
 .busca_vazio[hidden] {
     display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #resultados .card {
+        transition: none;
+    }
+
+    #resultados .card:hover {
+        transform: none;
+    }
+}
+
+/* Animação de abertura do modal */
+@keyframes modalEntrada {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes modalSaida {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+}
+
+@keyframes backdropEntrada {
+    from {
+        background-color: transparent;
+    }
+
+    to {
+        background-color: rgb(0 0 0 / 55%);
+    }
+}
+
+@keyframes backdropSaida {
+    from {
+        background-color: rgb(0 0 0 / 55%);
+    }
+
+    to {
+        background-color: transparent;
+    }
+}
+
+.detalhes[open] {
+    animation: modalEntrada 0.35s ease both;
+}
+
+.detalhes[open]::backdrop {
+    animation: backdropEntrada 0.35s ease both;
+}
+
+.detalhes[open].fechando {
+    animation: modalSaida 0.35s ease both;
+}
+
+.detalhes[open].fechando::backdrop {
+    animation: backdropSaida 0.35s ease both;
+}
+
+/* Acessibilidade das animações */
+@media (prefers-reduced-motion: reduce) {
+    .detalhes[open],
+    .detalhes[open]::backdrop,
+    .detalhes[open].fechando,
+    .detalhes[open].fechando::backdrop {
+        animation: none;
+    }
 }

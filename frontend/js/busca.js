@@ -116,3 +116,29 @@ window.addEventListener('focus', carregarCursos);
 setInterval(() => {
     if (!document.hidden) carregarCursos();
 }, 30000);
+
+async function fecharDetalhes(evento) {
+    evento.preventDefault();
+
+    if (!dialog.open || dialog.classList.contains('fechando')) {
+        return;
+    }
+
+    dialog.classList.add('fechando');
+
+    const animacao = dialog.getAnimations?.().find(
+        item => item.animationName === 'modalSaida'
+    );
+
+    if (animacao) {
+        await animacao.finished.catch(() => {});
+    }
+
+    dialog.close();
+    dialog.classList.remove('fechando');
+}
+
+dialog.querySelector('form[method="dialog"]')
+    .addEventListener('submit', fecharDetalhes);
+
+dialog.addEventListener('cancel', fecharDetalhes);
