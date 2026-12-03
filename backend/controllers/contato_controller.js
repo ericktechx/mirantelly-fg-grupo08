@@ -10,7 +10,7 @@ async function enviarMensagem(req, res) {
             });
         }
 
-        if (nome.length > 100 || email.length > 150 || telefone.length > 20) {
+        if (nome.length > 100 || email.length > 150 || telefone?.length > 20) {
             return res.status(400).json({
                 mensagem: 'Um ou mais campos ultrapassaram o limite permitido.'
             });

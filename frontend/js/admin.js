@@ -3,6 +3,12 @@ const formulario = document.getElementById('admin-form');
 formulario.addEventListener('submit', async (event) => {
     event.preventDefault();
 
+    const botao = formulario.querySelector('button[type="submit"]');
+
+    if (botao.disabled) return;
+
+    botao.disabled = true;
+
     const dados = new URLSearchParams(new FormData(formulario));
 
     try {
@@ -13,6 +19,11 @@ formulario.addEventListener('submit', async (event) => {
             },
             body: dados
         });
+
+        if (resposta.redirected) {
+            window.location.href = '/login';
+            return;
+        }
 
         const resultado = await resposta.json().catch(() => ({}));
 
@@ -31,5 +42,7 @@ formulario.addEventListener('submit', async (event) => {
 
     } catch (erro) {
         alert(erro.message || 'Erro ao cadastrar. Tente novamente.');
+    } finally {
+        botao.disabled = false;
     }
 });

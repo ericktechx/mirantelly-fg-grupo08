@@ -15,7 +15,7 @@ async function cadastrarCurso(req, res) {
         } = req.body;
 
         // Validar campos obrigatórios.
-        if (!nome || !tipo || !categoria || !descricao || !modalidade || !status) {
+        if (!nome?.trim() || !tipo || !categoria || !descricao || !modalidade || !status) {
             return res.status(400).json({
                 erro: 'Preencha todos os campos obrigatórios.'
             });

@@ -5,6 +5,12 @@ const telefone = document.getElementById('telefone');
 formulario.addEventListener('submit', async (event) => {
     event.preventDefault();
 
+    const botao = formulario.querySelector('button[type="submit"]');
+
+    if (botao.disabled) return;
+
+    botao.disabled = true;
+
     const dados = new URLSearchParams(new FormData(formulario));
 
     try {
@@ -28,6 +34,8 @@ formulario.addEventListener('submit', async (event) => {
 
     } catch (erro) {
         alert(erro.message || 'Não foi possível enviar sua mensagem. Tente novamente.');
+    } finally {
+        botao.disabled = false;
     }
 });
 
